@@ -1,0 +1,535 @@
+openapi: 3.0.3
+info:
+  title: API СБР
+  description: Публичное API СБР
+  version: 1.0.0
+
+servers:
+  - url: https://api.example.com
+    description: Основной сервер
+
+paths:
+  /GetDescriptionIds:
+    get:
+      summary: Получить список подписей для наборов общедоступных данных
+      operationId: GetDescriptionIds
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+
+  /GetActiveDescription:
+    get:
+      summary: Получить подпись указанного набора общедоступных данных
+      operationId: GetActiveDescription
+      parameters:
+        - name: descriptionId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: Подпись не найдена
+
+  /GetTerritories:
+    get:
+      summary: Получить список всех территорий 1-ой синхронной зоны
+      operationId: GetTerritories
+      parameters:
+        - name: combineOes
+          in: query
+          required: true
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+
+  /GetTerritories_Z2:
+    get:
+      summary: Получить список всех территорий 2-ой синхронной зоны
+      operationId: GetTerritories_Z2
+      parameters:
+        - name: combineOes
+          in: query
+          required: true
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+
+  /GetSecondZoneIntervalsCount:
+    get:
+      summary: Получить количество интервалов для второй синхронной зоны
+      operationId: GetSecondZoneIntervalsCount
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: integer
+
+  /GetPriceZones:
+    get:
+      summary: Получить список всех ценовых зон 1-ой синхронной зоны
+      operationId: GetPriceZones
+      parameters:
+        - name: withSynchronousZone
+          in: query
+          required: true
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+
+  /GetPriceZones_Z2:
+    get:
+      summary: Получить список всех ценовых зон 2-ой синхронной зоны
+      operationId: GetPriceZones_Z2
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+
+  /GetRegions:
+    get:
+      summary: Получить список всех регионов 1-ой синхронной зоны
+      operationId: GetRegions
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+
+  /GetRegions_Z2:
+    get:
+      summary: Получить список всех регионов 2-ой синхронной зоны
+      operationId: GetRegions_Z2
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+
+  /GetPowerSystem:
+    get:
+      summary: Получить список ОЭС с последней версией справочников
+      operationId: GetPowerSystem
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+
+  /GetDictSubjectToPowerSys:
+    get:
+      summary: Получить список всех связей субъектов РФ и ОЭС
+      operationId: GetDictSubjectToPowerSys
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: array
+                  items:
+                    type: string
+
+  /GetBrCurrentFrequency:
+    get:
+      summary: Получить частоту ЕЭС на текущую дату
+      operationId: GetBrCurrentFrequency
+      parameters:
+        - name: returnType
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/DataFormatEnum'
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: string
+            application/xml:
+              schema:
+                type: string
+            text/csv:
+              schema:
+                type: string
+
+  /GetBrIndicator:
+    get:
+      summary: Получить ценовые показатели (БР)
+      operationId: GetBrIndicator
+      parameters:
+        - name: territoryIds
+          in: query
+          required: true
+          style: form
+          explode: true
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/TerritoryIDDto'
+        - name: date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: interval
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/DataIntervalEnum'
+        - name: returnType
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/DataFormatEnum'
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+
+  /GetBrProposal:
+    get:
+      summary: Получить предложение (БР)
+      operationId: GetBrProposal
+      parameters:
+        - name: priceZoneIds
+          in: query
+          required: true
+          style: form
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+        - name: filters
+          in: query
+          required: true
+          style: form
+          explode: true
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/DateHourFilterDto'
+        - name: returnType
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/DataFormatEnum'
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+
+  /GetBrPriceVolumes:
+    get:
+      summary: Получить объёмы ценопринимания (БР)
+      operationId: GetBrPriceVolumes
+      parameters:
+        - name: territoryIds
+          in: query
+          required: true
+          style: form
+          explode: true
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/TerritoryIDDto'
+        - name: date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: hour
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: returnType
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/DataFormatEnum'
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+
+  /GetBrRequestVolumes:
+    get:
+      summary: Получить объёмы заявок (БР)
+      operationId: GetBrRequestVolumes
+      parameters:
+        - name: territoryIds
+          in: query
+          required: true
+          style: form
+          explode: true
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/TerritoryIDDto'
+        - name: date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: hour
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: returnType
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/DataFormatEnum'
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+
+  /GetBrPowerByGeneratorsType:
+    get:
+      summary: Получить выработку по видам генераторов
+      operationId: GetBrPowerByGeneratorsType
+      parameters:
+        - name: territoryIds
+          in: query
+          required: true
+          style: form
+          explode: true
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/TerritoryIDDto'
+        - name: startDate
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: endDate
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: returnType
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/DataFormatEnum'
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+
+  /GetVsvgoImpexData:
+    get:
+      summary: Получить сальдо перетоков экспорта-импорта (ВСВГО) 1-ой синхронной зоны
+      operationId: GetVsvgoImpexData
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: priceZoneIds
+          in: query
+          required: true
+          style: form
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+        - name: returnType
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/DataFormatEnum'
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+
+  /GetVsvgoImpexData_Z2:
+    get:
+      summary: Получить сальдо перетоков экспорта-импорта (ВСВГО) 2-ой синхронной зоны
+      operationId: GetVsvgoImpexData_Z2
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: returnType
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/DataFormatEnum'
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+
+  /GetVsvgoZoneFlowData:
+    get:
+      summary: Получить переток между ЦЗ (ВСВГО) 1-ой синхронной зоны
+      operationId: GetVsvgoZoneFlowData
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        - name: returnType
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/DataFormatEnum'
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: string
+            application/xml:
+              schema:
+                type: string
+            text/csv:
+              schema:
+                type: string
+
+components:
+  schemas:
+    DataFormatEnum:
+      type: string
+      enum:
+        - JSON
+        - XML
+        - CSV
+
+    DataIntervalEnum:
+      type: string
+      enum:
+        - HOURLY
+        - DAILY
+        - MONTHLY
+
+    TerritoryIDDto:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+
+    DateHourFilterDto:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        hour:
+          type: integer
